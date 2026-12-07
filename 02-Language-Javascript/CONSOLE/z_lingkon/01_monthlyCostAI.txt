@@ -1,0 +1,40 @@
+C1______ বাসা ভাড়া & বিদ্যুৎ = ৬০০০+৫০০
+
+C2______ বাজার সদাই ( মাসিক )
+
+চাল ১৪০০, সয়াবিন ২১০, আলু ২২০,
+
+C3______ বাজার সদাই ( দৈনন্দিন )
+
+১০/১২/২৬ : মাছ ৪৩৫, ডিম ৬০, পুঁইশাক ৩০, ফুলকপি ৪০, পেঁয়াজ ৮০, কলা ৭০
+১৫/১২/২৬ : পেঁপে ৫০, চা ২০, গোশত ৪০০
+
+C4______ চিকিৎসা / ঔষধ / স্বাস্থ্য
+
+টেস্ট ২০০০, ঔষধ ৬০০, সর্দি ১৫০
+
+C5______ ট্রান্সপোর্ট/পকেট/শখ/উদ্যোগ 
+
+বিস্কুট ২০, চকলেট ৩০+১০+১৭
+
+C6______ অন্যান্য 
+
+জামা : ৮০০, তৈজসপত্র: ৩০০, গিফট ৬০
+
+________ Summary _________
+
+✅ সর্বমোট খরচ/ব্যয় (নগদ)       = 
+✅ স্যালারি/বেতন/আয় (মাসিক) = ২৫০০০
+✅ অবশিষ্ট / Savings (মাসিক)  =
+
+_________ Your task is below 👇
+
+Create an PDF ✅
+
+সম্পূর্ণ সাদা-কালো টেবিল ফরম্যাটে (don't use background black or any colors in columns name) 
+এবং দুই পৃষ্ঠায় সাজাও —প্রথম পৃষ্ঠায় Heading: Gazipur January 2026 | then, Table -1 : সারসংক্ষেপ (Summary) ও table 2: ক্যাটাগরিভিত্তিক খরচের হিসাব সাথে শতকরা % এবং দ্বিতীয় পৃষ্ঠায় table -3: বিস্তারিত খরচের বিবরণ categories name first without C1 C2 etc, one item name & price and use comma, follow date & keep line gap, count total , don't take multiple row for multiple date , take one row only । মোট : ৩ টা টেবিল শুধু , not more. Note : ignore footer, always.
+
+(উপরে : C1 to C6 mean : Category. Ok. তাই আলাদা আলাদা করে যোগফল বের করো, category ঘর এর = পাশে লিখ | don't write in below with new section. It's unnecessary 
+
+এখন কাজ : সর্বমোট যোগফল বের করে -উপরের ১ ও ৩ নং ফাঁকাঘর দুটি পূরণ করো ___ Savings = Salary - Cost. Ok. পাশাপাশি বলে দাও savings কত শতকরা% )
+
