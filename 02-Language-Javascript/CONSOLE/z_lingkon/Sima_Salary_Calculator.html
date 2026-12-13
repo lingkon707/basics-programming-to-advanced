@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শিমা | বেতন ক্যালকুলেটর</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 15px;
+  background: #f1f5f9;
+  font-family: Arial, sans-serif;
+  color: #1e293b;
+}
+
+.container {
+  max-width: 380px;
+  margin: auto;
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+h2 {
+  text-align: center;
+  font-size: 19px;
+  color: #166534;
+  margin: 0 0 15px;
+}
+
+.grade-tabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+
+.grade-tabs button {
+  flex: 1;
+  padding: 10px 2px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.grade-tabs button.active {
+  background: #15803d;
+  color: white;
+  border-color: #15803d;
+}
+
+.info {
+  background: #f0fdf4;
+  padding: 10px;
+  border-radius: 7px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+input {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.buttons button {
+  flex: 1;
+  padding: 11px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.calculate {
+  background: #15803d;
+}
+
+.clear {
+  background: #64748b;
+}
+
+#output {
+  display: none;
+  margin-top: 15px;
+  padding: 10px;
+  background: #f0fdf4;
+  border-radius: 7px;
+}
+
+.result {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #dcfce7;
+  font-size: 13px;
+}
+
+.result:last-child {
+  border-bottom: none;
+  font-weight: bold;
+  color: #166534;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>শিমা | বেতন ক্যালকুলেটর</h2>
+
+<div class="grade-tabs">
+  <button type="button" onclick="changeGrade(1)">Grade 1</button>
+  <button type="button" onclick="changeGrade(2)">Grade 2</button>
+  <button type="button" onclick="changeGrade(3)">Grade 3</button>
+  <button type="button" class="active"
+    onclick="changeGrade(4)">Grade 4</button>
+</div>
+
+<div class="info">
+  <div><b id="gradeTitle">গ্রেড-৪</b></div>
+  <div>মূল মজুরি: <span id="basic">৯,১৮০</span> টাকা</div>
+  <div>বাড়ি ভাড়া: <span id="house">৪,৫৯০</span> টাকা</div>
+  <div>মেডিকেল: ১,০০০ টাকা</div>
+  <div>খাদ্য: ১,৫০০ টাকা</div>
+  <div>যাতায়াত: ৭৩০ টাকা</div>
+  <div><b>মোট বেতন: <span id="gross">১৭,০০০</span> টাকা</b></div>
+</div>
+
+<label for="hours">ওভারটাইম (ঘণ্টা)</label>
+<input type="number" id="hours" min="0"
+  step="0.5" placeholder="ওভারটাইম ঘণ্টা লিখুন">
+
+<div class="buttons">
+  <button class="calculate" onclick="calculateSalary()">
+    হিসাব করুন
+  </button>
+  <button class="clear" onclick="clearCalculator()">
+    মুছুন
+  </button>
+</div>
+
+<div id="output">
+  <div class="result">
+    <span>মোট বেতন</span>
+    <span id="rGross"></span>
+  </div>
+  <div class="result">
+    <span>দৈনিক মজুরি (২৬ দিন)</span>
+    <span id="rDaily"></span>
+  </div>
+  <div class="result">
+    <span>প্রতি ঘণ্টা OT রেট</span>
+    <span id="rRate"></span>
+  </div>
+  <div class="result">
+    <span>OT বেতন</span>
+    <span id="rOT"></span>
+  </div>
+  <div class="result">
+    <span>সর্বমোট বেতন</span>
+    <span id="rTotal"></span>
+  </div>
+</div>
+
+</div>
+
+<script>
+var grades = {
+  1: { basic: 12180, house: 6090, gross: 21500 },
+  2: { basic: 11180, house: 5590, gross: 20000 },
+  3: { basic: 10648, house: 5324, gross: 19202 },
+  4: { basic: 9180, house: 4590, gross: 17000 }
+};
+
+var selectedGrade = 4;
+
+function money(value) {
+  return value.toLocaleString("bn-BD", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }) + " টাকা";
+}
+
+function changeGrade(grade) {
+  selectedGrade = grade;
+
+  var data = grades[grade];
+
+  document.getElementById("gradeTitle").innerText =
+    "গ্রেড-" + grade;
+
+  document.getElementById("basic").innerText =
+    data.basic.toLocaleString("bn-BD");
+
+  document.getElementById("house").innerText =
+    data.house.toLocaleString("bn-BD");
+
+  document.getElementById("gross").innerText =
+    data.gross.toLocaleString("bn-BD");
+
+  var tabs = document.querySelectorAll(".grade-tabs button");
+
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].classList.remove("active");
+  }
+
+  tabs[grade - 1].classList.add("active");
+
+  if (document.getElementById("output").style.display === "block") {
+    calculateSalary();
+  }
+}
+
+function calculateSalary() {
+  var hours = parseFloat(document.getElementById("hours").value);
+
+  if (isNaN(hours) || hours < 0) {
+    alert("সঠিক OT ঘণ্টা লিখুন");
+    return;
+  }
+
+  var data = grades[selectedGrade];
+  var daily = data.gross / 26;
+  var rate = (data.basic * 2) / 208;
+  var ot = rate * hours;
+  var total = data.gross + ot;
+
+  document.getElementById("rGross").innerText =
+    money(data.gross);
+
+  document.getElementById("rDaily").innerText =
+    money(daily);
+
+  document.getElementById("rRate").innerText =
+    money(rate);
+
+  document.getElementById("rOT").innerText =
+    money(ot);
+
+  document.getElementById("rTotal").innerText =
+    money(total);
+
+  document.getElementById("output").style.display = "block";
+}
+
+function clearCalculator() {
+  document.getElementById("hours").value = "";
+  document.getElementById("output").style.display = "none";
+}
+</script>
+
+</body>
+</html>
