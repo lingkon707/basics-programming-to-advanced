@@ -35,6 +35,3 @@ Create an PDF ✅
 (উপরে : C1 to C5 mean : Category. Ok. তাই আলাদা আলাদা করে যোগফল বের করো, category ঘর এর = পাশে লিখ | don't write in below with new section. It's unnecessary 
 
 এখন কাজ : সর্বমোট যোগফল বের করে -উপরের ১ ও ৩ নং ফাঁকাঘর দুটি পূরণ করো ___ Savings = Salary - Cost. শতকরা কত % Savings?
-
-পাশাপাশি বলে দাও savings কত শতকরা% )
-
