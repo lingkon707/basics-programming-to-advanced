@@ -1,4 +1,4 @@
-// 11_validateSecurityStaff.js
+// u
 
 function validateStaff(person) {
     return person.id > 0 && person.training === true && person.active === true;
