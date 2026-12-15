@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overtime Calculator</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 15px;
+  background: #f1f5f9;
+  font-family: Arial, sans-serif;
+  color: #1e293b;
+}
+
+.container {
+  max-width: 380px;
+  margin: auto;
+  padding: 16px;
+  background: white;
+  border-radius: 12px;
+}
+
+h2 {
+  margin: 0 0 18px;
+  text-align: center;
+  color: #166534;
+  font-size: 21px;
+}
+
+.section {
+  margin-bottom: 16px;
+}
+
+.section-title {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.time-input {
+  display: flex;
+  gap: 6px;
+}
+
+input, select {
+  min-width: 0;
+  flex: 1;
+  width: 25%;
+  padding: 12px 5px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: white;
+  font-size: 15px;
+  text-align: center;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 7px;
+  background: #15803d;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.clear {
+  margin-top: 8px;
+  background: #64748b;
+}
+
+#results {
+  display: none;
+  margin-top: 18px;
+  padding: 12px;
+  background: #f0fdf4;
+  border-radius: 8px;
+}
+
+.result {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 0;
+  border-bottom: 1px solid #dcfce7;
+  font-size: 13px;
+}
+
+.result:last-child {
+  border-bottom: none;
+}
+
+.value {
+  font-weight: bold;
+  color: #166534;
+  text-align: right;
+}
+
+/* Option 6 warning colors */
+.warning {
+  margin: 8px -5px 0;
+  padding: 13px 8px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 7px;
+}
+
+.warning span {
+  color: #92400e;
+  font-weight: bold;
+}
+
+.warning .value {
+  color: #b45309;
+  font-size: 14px;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>লিংকন - Overtime Calculator</h2>
+
+<!-- Entry Time -->
+<div class="section">
+  <div class="section-title">Input 1: Entry Time</div>
+
+  <div class="time-input">
+    <input type="number" id="inHour"
+      placeholder="Hour" min="1" max="12">
+
+    <input type="number" id="inMinute"
+      value="0" min="0" max="59">
+
+    <select id="inPeriod">
+      <option selected>AM</option>
+      <option>PM</option>
+    </select>
+  </div>
+</div>
+
+<!-- Exit Time -->
+<div class="section">
+  <div class="section-title">Input 2: Exit Time</div>
+
+  <div class="time-input">
+    <input type="number" id="outHour"
+      placeholder="Hour" min="1" max="12">
+
+    <input type="number" id="outMinute"
+      value="0" min="0" max="59">
+
+    <select id="outPeriod">
+      <option>AM</option>
+      <option selected>PM</option>
+    </select>
+  </div>
+</div>
+
+<button onclick="calculate()">Submit</button>
+<button class="clear" onclick="clearAll()">Clear</button>
+
+<!-- Results -->
+<div id="results">
+
+  <div class="result">
+    <span>1. Working (Total Today)</span>
+    <span class="value" id="total"></span>
+  </div>
+
+  <div class="result">
+    <span>2. Working (Basic Today)</span>
+    <span class="value" id="basic"></span>
+  </div>
+
+  <div class="result">
+    <span>3. Lunch Break</span>
+    <span class="value" id="lunch"></span>
+  </div>
+
+  <div class="result hidden" id="addedRow">
+    <span>4. Overtime (Added)</span>
+    <span class="value" id="added"></span>
+  </div>
+
+  <div class="result hidden" id="notAddedRow">
+    <span>5. Overtime (Not Added)</span>
+    <span class="value" id="notAdded"></span>
+  </div>
+
+  <div class="result warning hidden" id="totalOTRow">
+    <span>6. Total Overtime Was</span>
+    <span class="value" id="totalOT"></span>
+  </div>
+
+</div>
+</div>
+
+<script>
+
+function getMinutes(hour, minute, period) {
+  hour = Number(hour);
+
+  if (period === "AM" && hour === 12) {
+    hour = 0;
+  }
+
+  if (period === "PM" && hour !== 12) {
+    hour += 12;
+  }
+
+  return hour * 60 + Number(minute);
+}
+
+function formatTime(minutes) {
+  var hours = Math.floor(minutes / 60);
+  var mins = minutes % 60;
+
+  return hours + "h " + mins + "m";
+}
+
+function calculate() {
+  var inHour = document.getElementById("inHour").value;
+  var inMinute = document.getElementById("inMinute").value;
+  var outHour = document.getElementById("outHour").value;
+  var outMinute = document.getElementById("outMinute").value;
+
+  if (
+    inHour === "" || inMinute === "" ||
+    outHour === "" || outMinute === "" ||
+    Number(inHour) < 1 || Number(inHour) > 12 ||
+    Number(outHour) < 1 || Number(outHour) > 12 ||
+    Number(inMinute) < 0 || Number(inMinute) > 59 ||
+    Number(outMinute) < 0 || Number(outMinute) > 59
+  ) {
+    alert("Please enter valid hour and minute.");
+    return;
+  }
+
+  var start = getMinutes(
+    inHour,
+    inMinute,
+    document.getElementById("inPeriod").value
+  );
+
+  var end = getMinutes(
+    outHour,
+    outMinute,
+    document.getElementById("outPeriod").value
+  );
+
+  // Support overnight shifts.
+  if (end <= start) {
+    end += 1440;
+  }
+
+  var total = end - start;
+
+  if (total > 1440) {
+    alert("Invalid time range.");
+    return;
+  }
+
+  // Lunch information only.
+  var lunchEligible = start < 780 && end >= 780;
+
+  // Basic working maximum: 8 hours.
+  // Lunch does not affect this calculation.
+  var basicMinutes = Math.min(total, 480);
+
+  // Overtime starts after 8 elapsed hours.
+  var overtime = Math.max(0, total - 480);
+
+  // Maximum added OT: 5 hours.
+  var addedOT = Math.min(overtime, 300);
+
+  // Remaining OT beyond 5 hours.
+  var notAddedOT = Math.max(0, overtime - 300);
+
+  // Total overtime.
+  var totalOT = addedOT + notAddedOT;
+
+  // Display results.
+  document.getElementById("total").innerText =
+    formatTime(total);
+
+  document.getElementById("basic").innerText =
+    formatTime(basicMinutes);
+
+  document.getElementById("lunch").innerText =
+    lunchEligible ? "Yes - 1 hour" : "No";
+
+  document.getElementById("added").innerText =
+    formatTime(addedOT);
+
+  document.getElementById("notAdded").innerText =
+    formatTime(notAddedOT);
+
+  document.getElementById("totalOT").innerText =
+    formatTime(totalOT);
+
+  // Conditional output rows.
+  document.getElementById("addedRow").classList.toggle(
+    "hidden", overtime === 0
+  );
+
+  document.getElementById("notAddedRow").classList.toggle(
+    "hidden", notAddedOT === 0
+  );
+
+  document.getElementById("totalOTRow").classList.toggle(
+    "hidden", overtime === 0
+  );
+
+  document.getElementById("results").style.display = "block";
+}
+
+function clearAll() {
+  document.getElementById("inHour").value = "";
+  document.getElementById("inMinute").value = "0";
+
+  document.getElementById("outHour").value = "";
+  document.getElementById("outMinute").value = "0";
+
+  // Restore default AM/PM.
+  document.getElementById("inPeriod").value = "AM";
+  document.getElementById("outPeriod").value = "PM";
+
+  // Hide results.
+  document.getElementById("results").style.display = "none";
+
+  document.getElementById("addedRow").classList.add("hidden");
+  document.getElementById("notAddedRow").classList.add("hidden");
+  document.getElementById("totalOTRow").classList.add("hidden");
+}
+
+</script>
+
+</body>
+</html>
