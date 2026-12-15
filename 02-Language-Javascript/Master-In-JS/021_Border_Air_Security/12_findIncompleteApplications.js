@@ -1,4 +1,4 @@
-// 12_findIncompleteApplications.js
+
 
 var applications = [{id: 101, complete: true}, {id: 102, complete: false}, {id: 103, complete: false}];
 
