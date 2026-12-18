@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lingkon - Hisab Khata</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #1976d2;
+      font-size: 22px;
+    }
+
+    img {
+      display: block;
+      margin: 0 auto 15px;
+      border-radius: 50%;
+      border: 3px solid #1976d2;
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+    }
+
+    .card {
+      max-width: 360px;
+      margin: 12px auto;
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 14px;
+      display: block;
+      margin-top: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    input[type="button"] {
+      width: 100%;
+      background: #1976d2;
+      color: white;
+      border: none;
+      padding: 10px;
+      margin-top: 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    input[type="button"]:hover {
+      background: #0d47a1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 6px;
+      text-align: center;
+    }
+
+    th {
+      background: #1976d2;
+      color: white;
+    }
+
+    button {
+      background: #e53935;
+      color: white;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #b71c1c;
+    }
+
+    #totalIncomeValue, #walletResult {
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+      color: #1976d2;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .card { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Lingkon - Hisab Khata</h1>
+    <!-- <img src="https://avatars.githubusercontent.com/u/111384782?v=4" alt="Profile"> / -->
+
+  <!-- Form Card -->
+  <div class="card">
+    <form id="studentForm">
+      <label for="name">Name (Optional)</label>
+      <input type="text" id="name">
+
+      <label for="income">TK</label>
+      <input type="number" id="income" required>
+
+      <input type="button" value="Add Entry" onclick="addStudent()">
+    </form>
+  </div>
+
+  <!-- Table Card -->
+  <div class="card">
+    <table id="studentTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>TK</th>
+          <th>Del</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <!-- Total & Wallet Card -->
+  <div class="card">
+    <div id="totalIncomeValue">Total Cost: 0</div>
+    
+    <label for="wallet">My Wallet</label>
+    <input type="number" id="wallet" placeholder="Enter your wallet amount" oninput="updateWallet()">
+
+    <div id="walletResult">Remaining: 0</div>
+  </div>
+
+  <script>
+    function addStudent() {
+      const name = document.getElementById("name").value.trim() || "-";
+      const income = document.getElementById("income").value;
+
+      // TK must be filled
+      if (!income) return;
+
+      const tableBody = document.getElementById("tableBody");
+      const newRow = tableBody.insertRow(-1);
+
+      newRow.insertCell(0).textContent = name;
+      newRow.insertCell(1).textContent = income;
+
+      const deleteCell = newRow.insertCell(2);
+      const deleteButton = document.createElement("button");
+      deleteButton.textContent = "X";
+      deleteButton.onclick = () => { newRow.remove(); calculateTotalIncome(); };
+      deleteCell.appendChild(deleteButton);
+
+      document.getElementById("name").value = "";
+      document.getElementById("income").value = "";
+      calculateTotalIncome();
+    }
+
+    function calculateTotalIncome() {
+      let total = 0;
+      document.querySelectorAll("#tableBody tr").forEach(row => {
+        total += parseFloat(row.cells[1].textContent) || 0;
+      });
+      document.getElementById("totalIncomeValue").textContent = "Total Cost: " + total;
+      updateWallet();
+    }
+
+    function updateWallet() {
+      const wallet = parseFloat(document.getElementById("wallet").value) || 0;
+      const total = parseFloat(document.getElementById("totalIncomeValue").textContent.replace("Total Cost: ", "")) || 0;
+      const remaining = wallet - total;
+      document.getElementById("walletResult").textContent = "Remaining: " + remaining;
+    }
+  </script>
+</body>
+</html>
