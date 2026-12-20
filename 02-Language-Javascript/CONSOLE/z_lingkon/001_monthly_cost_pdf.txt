@@ -1,37 +1,28 @@
-C1__ বাসা ভাড়া / বিদ্যুৎ / Utilities 
+C1____ বাসাভাড়া + Utilities 
+C2____ মুদিখানা বাজার (মাসিক)
+চাল (১৪০০+১২০০), সয়াবিন ২২০, মসলা ৪০০
+C3____ কাঁচা বাজার (দৈনন্দিন)
+C4____ চিকিৎসা/ঔষধ/স্বাস্থ্য/ফলমূল
+C5____ তৈজসপত্র/আসবাবপত্র/পোশাক/যন্ত্রাংশ
+C6____ প্রসাধনী/নাস্তা/যাতায়াত/হাতখরচ/অন্যান্য
 
-বাসা ভাড়া = 
-বিদ্যুৎ বিল = 
-
-C2__ বাজার সদাই - যাবতীয় 
-
-চাল = , আটা = , সয়াবিন = , মাছ = , মাংস = , ডিম = , দুধ = , আলু = , পিঁয়াজ = , রসুন = , ডাল = ৫০, শুঁটকি = , মসলা = , লবণ = , চিনি = ,
-
-কাঁচা বাজার =  মরিচ ২০+১৫, বেগুন ৫০+৩৫,
-
-
-C3__ চিকিৎসা / ঔষধ / স্বাস্থ্য / ফলমূল 
-
-
-C4__ পোশাক / তৈজসপত্র / আসবাবপত্র / যন্ত্রপাতি
-
-
-C5_ যাতায়াত / প্রসাধনী / নাস্তা / হাতখরচ / অন্যান্য
-
-
-________ Summary _________
+__________________ Summary ______________
 
 ✅ সর্বমোট খরচ/ব্যয় (নগদ)       = 
-✅ স্যালারি/বেতন/আয় (মাসিক) = ২৫০০০
+✅ স্যালারি/বেতন/আয় (মাসিক) = ১৮,০০০
 ✅ অবশিষ্ট / Savings (মাসিক)  =
 
-_________ Your task is below 👇
 
-Create an PDF ✅
+__________ Your task is below 👇 __________
+
+Create an PDF.
 
 সম্পূর্ণ সাদা-কালো টেবিল ফরম্যাটে (don't use background black or any colors in columns name) 
-এবং দুই পৃষ্ঠায় সাজাও —প্রথম পৃষ্ঠায় Heading: Gazipur(03)-ডিসেম্বর-2026 | then, Table -1 : সারসংক্ষেপ (Summary) ও table 2: ক্যাটাগরিভিত্তিক খরচের হিসাব সাথে শতকরা % এবং দ্বিতীয় পৃষ্ঠায় table -3: বিস্তারিত খরচের বিবরণ categories name first without C1 C2 etc, one item name & price and use comma, follow date & keep line gap, count total , don't take multiple row for multiple date , take one row only , শতকরা % । মোট : ৩ টা টেবিল শুধু , not more. Note : ignore footer, always.
+এবং দুই পৃষ্ঠায় সাজাও —প্রথম পৃষ্ঠায় Heading: Gazipur(03)-ডিসেম্বর-2026 | then, Table -1 : সারসংক্ষেপ (Summary) ও table 2: ক্যাটাগরিভিত্তিক খরচের হিসাব সাথে শতকরা % এবং দ্বিতীয় পৃষ্ঠায় table -3: বিস্তারিত খরচের বিবরণ categories name first without C1 C2 etc, one item name & price and use comma, follow date & keep line gap, count total , don't take multiple row for multiple date , take one row only , শতকরা % । মোট : ৩ টা টেবিল শুধু , not more. Note : ignore footer, always. 
+
+Table 3, অতিরিক্ত কাজ : যদি কোন আইটেম এমন অবস্থায় থাকে যেমন 👉 চাল (১৪০০+১৩০০+১২০), তাহলে তাদের যোগফল বের করে - ঐখানেই পাশে লিখে দিও মোট যোগফল । 
 
 (উপরে : C1 to C5 mean : Category. Ok. তাই আলাদা আলাদা করে যোগফল বের করো, category ঘর এর = পাশে লিখ | don't write in below with new section. It's unnecessary 
 
 এখন কাজ : সর্বমোট যোগফল বের করে -উপরের ১ ও ৩ নং ফাঁকাঘর দুটি পূরণ করো ___ Savings = Salary - Cost. শতকরা কত % Savings?
+
