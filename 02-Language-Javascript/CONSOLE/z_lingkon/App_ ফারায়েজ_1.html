@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102C45">
+<title>ফারায়েজ ক্যালকুলেটর | Lingkon Academy</title>
+<style>
+:root{--navy:#102C45;--green:#087E62;--mint:#49D6A3;--bg:#F1F4F8;--ink:#182B40;--muted:#788597;--line:#E3E9EF}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:13px Arial,"Noto Sans Bengali",sans-serif;color:var(--ink)}
+.app{width:min(100%,360px);margin:0 auto;min-height:100vh;background:var(--bg)}
+header{height:48px;background:var(--navy);color:#fff;display:flex;align-items:center;padding:0 13px;gap:8px}
+.logo{width:27px;height:27px;border-radius:7px;background:var(--mint);color:var(--navy);display:grid;place-items:center;font-weight:bold;font-size:11px}
+.brand{font-size:12px;font-weight:bold;letter-spacing:.3px}
+main{padding:10px}
+h1{font-size:17px;color:var(--navy);margin:2px 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+h2{font-size:12px;color:var(--navy);margin:0 0 8px}
+label{display:block;color:#647386;font-size:10px;margin:0 0 4px}
+input,select{width:100%;height:34px;border:1px solid #D8E0E8;border-radius:7px;background:#fff;padding:0 8px;font:13px Arial,"Noto Sans Bengali",sans-serif;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field{margin-bottom:8px}.field:last-child{margin-bottom:0}
+.segment{display:flex;gap:4px;background:#EFF3F6;padding:3px;border-radius:7px}
+.segment button{flex:1;border:0;background:transparent;padding:7px;border-radius:5px;color:#617184;font-size:11px}
+.segment button.active{background:#fff;color:var(--green);font-weight:bold}
+.radios{display:flex;gap:12px;align-items:center;height:29px}.radios label{display:flex;align-items:center;gap:4px;margin:0;color:var(--ink);font-size:11px}.radios input{width:14px;height:14px;accent-color:var(--green)}
+.actions{display:flex;gap:7px;margin:8px 0}.btn{height:36px;border:0;border-radius:8px;padding:0 12px;font-size:12px;font-weight:bold;cursor:pointer}
+.primary{flex:1;background:var(--green);color:#fff}.secondary{background:#E5EBF0;color:var(--navy)}
+.error{display:none;background:#FFF0EF;color:#A52720;padding:8px;border-radius:7px;font-size:11px;line-height:1.4;margin:7px 0}
+.result{display:none}.total{background:var(--navy);color:#fff;border-radius:9px;padding:11px;margin-bottom:8px}
+.total small{font-size:10px;color:#CBD7E1}.total strong{display:block;color:var(--mint);font-size:21px;margin-top:4px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}.tile{background:#EDF3F5;border-radius:8px;padding:8px}.tile small{display:block;color:var(--muted);font-size:9px;margin-bottom:4px}.tile b{font-size:12px}
+.share{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px}.share h2{margin-bottom:5px}.row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:11px}.row:last-child{border:0}.row b{text-align:right;font-variant-numeric:tabular-nums}
+.hint{font-size:9px;color:var(--muted);line-height:1.4;margin:8px 2px}
+footer{text-align:center;color:var(--muted);font-size:9px;padding:7px}
+.tools{width:min(100%,360px);margin:8px auto 18px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.tools span{font-size:10px;color:var(--muted)}.toolbtn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:6px;padding:7px 9px;font-size:10px;font-weight:bold}.toolbtn.main{background:var(--green);color:#fff;border-color:var(--green)}
+@media(min-width:600px){body{padding:12px 0}.app,.tools{box-shadow:0 5px 22px #102c4510;border-radius:12px;overflow:hidden}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">LA</div><div class="brand">LINGKON ACADEMY</div></header>
+<main>
+<h1>মুসলিম উত্তরাধিকার ক্যালকুলেটর</h1>
+<section class="card">
+<h2>সম্পত্তির তথ্য</h2>
+<div class="field"><label for="estate">মোট সম্পত্তি (টাকা)</label><input id="estate" type="number" min="0" placeholder="টাকার পরিমাণ"></div>
+<div class="grid">
+<div class="field"><label for="funeral">দাফন-খরচ</label><input id="funeral" type="number" min="0" placeholder="০"></div>
+<div class="field"><label for="debt">ঋণ</label><input id="debt" type="number" min="0" placeholder="০"></div>
+</div>
+<div class="field"><label for="will">ওসিয়ত</label><input id="will" type="number" min="0" placeholder="০"></div>
+</section>
+<section class="card">
+<h2>মৃত ব্যক্তি</h2>
+<div class="segment"><button type="button" class="active" data-gender="male">পুরুষ</button><button type="button" data-gender="female">নারী</button></div>
+<div class="field" style="margin-top:8px"><label id="spouseLabel">স্ত্রী জীবিত?</label><div class="radios"><label><input type="radio" name="spouse" value="yes"> হ্যাঁ</label><label><input type="radio" name="spouse" value="no" checked> না</label></div></div>
+<div class="field" id="wivesWrap" style="display:none"><label for="wives">স্ত্রী সংখ্যা</label><select id="wives"><option value="1">১</option><option value="2">২</option><option value="3">৩</option><option value="4">৪</option></select></div>
+</section>
+<section class="card">
+<h2>সন্তান ও বাবা-মা</h2>
+<div class="grid">
+<div class="field"><label for="sons">ছেলে সংখ্যা</label><select id="sons"></select></div>
+<div class="field"><label for="daughters">মেয়ে সংখ্যা</label><select id="daughters"></select></div>
+</div>
+<div class="grid">
+<div><label>বাবা জীবিত?</label><div class="radios"><label><input type="radio" name="father" value="yes"> হ্যাঁ</label><label><input type="radio" name="father" value="no" checked> না</label></div></div>
+<div><label>মা জীবিত?</label><div class="radios"><label><input type="radio" name="mother" value="yes"> হ্যাঁ</label><label><input type="radio" name="mother" value="no" checked> না</label></div></div>
+</div>
+</section>
+<div id="error" class="error" role="alert"></div>
+<div class="actions"><button class="btn primary" id="calculate">হিসাব করুন</button><button class="btn secondary" id="reset">রিসেট</button></div>
+<section id="result" class="result" aria-live="polite">
+<div class="total"><small>বণ্টনযোগ্য সম্পত্তি</small><strong id="netResult">৳০</strong></div>
+<div class="tiles"><div class="tile"><small>সর্বোচ্চ ওসিয়ত (১/৩)</small><b id="willLimit">৳০</b></div><div class="tile"><small>মোট বণ্টিত</small><b id="distributed">৳০</b></div></div>
+<div class="share"><h2>ওয়ারিশদের প্রাপ্য</h2><div id="shares"></div></div>
+<p class="hint" id="resultNote"></p>
+</section>
+<p class="hint">সীমিত সাধারণ হিসাব: ভাই-বোন, দাদা-দাদি, নাতি-নাতনি ও জটিল ওয়ারিশের হিসাব অন্তর্ভুক্ত নয়। বাস্তব বণ্টনের আগে ফারায়েজ বিশেষজ্ঞের যাচাই নিন।</p>
+</main>
+<footer>Developed by Lingkon Academy</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);let gender='male';
+for(const id of ['sons','daughters']){for(let n=0;n<=10;n++){let o=document.createElement('option');o.value=n;o.textContent=n+' জন';$(id).append(o)}}
+document.querySelectorAll('[data-gender]').forEach(b=>b.onclick=()=>{gender=b.dataset.gender;document.querySelectorAll('[data-gender]').forEach(x=>x.classList.toggle('active',x===b));$('spouseLabel').textContent=gender==='male'?'স্ত্রী জীবিত?':'স্বামী জীবিত?';$('wivesWrap').style.display=gender==='male'?'block':'none'});
+const radio=n=>document.querySelector(`input[name="${n}"]:checked`).value;
+const money=n=>'৳'+Number(n).toLocaleString('en-BD',{maximumFractionDigits:2});
+function fail(msg){$('error').textContent=msg;$('error').style.display='block';$('result').style.display='none'}
+function calculate(){
+ $('error').style.display='none';
+ const estate=Number($('estate').value),funeral=Number($('funeral').value||0),debt=Number($('debt').value||0),will=Number($('will').value||0),sons=Number($('sons').value),daughters=Number($('daughters').value),father=radio('father')==='yes',mother=radio('mother')==='yes',spouse=radio('spouse')==='yes';
+ if($('estate').value.trim()===''||!Number.isFinite(estate)||estate<=0)return fail('মোট সম্পত্তির পরিমাণ লিখুন।');
+ if([funeral,debt,will].some(x=>!Number.isFinite(x)||x<0))return fail('খরচ, ঋণ ও ওসিয়তের সঠিক পরিমাণ লিখুন।');
+ if(funeral+debt>estate)return fail('খরচ ও ঋণ মোট সম্পত্তির চেয়ে বেশি।');
+ if(sons+daughters===0)return fail('সন্তান না থাকলে অন্য ওয়ারিশের তথ্য দরকার; এই সংস্করণে হিসাব করা যাবে না।');
+ if(sons===0)return fail('শুধু মেয়ে থাকলে বিশেষ হিসাব প্রয়োজন; এই সংস্করণে সমর্থিত নয়।');
+ const net=estate-funeral-debt,limit=net/3;if(will>limit+1e-7)return fail('ওসিয়ত এক-তৃতীয়াংশের বেশি। বিশেষজ্ঞের যাচাই দরকার। সর্বোচ্চ সাধারণ সীমা: '+money(limit));
+ const distributable=net-will,rows=[];
+ if(spouse)rows.push({name:gender==='male'?'স্ত্রী (সম্মিলিত)':'স্বামী',share:gender==='male'?1/8:1/4,count:gender==='male'?Number($('wives').value):1});
+ if(mother)rows.push({name:'মা',share:1/6,count:1});
+ if(father)rows.push({name:'বাবা',share:1/6,count:1});
+ const rem=1-rows.reduce((a,r)=>a+r.share,0);if(rem<0)return fail('প্রদত্ত অংশের যোগফল একের বেশি; বিশেষজ্ঞের যাচাই দরকার।');
+ const units=2*sons+daughters;rows.push({name:'ছেলে',share:rem*2/units,count:sons});if(daughters)rows.push({name:'মেয়ে',share:rem/units,count:daughters});
+ let sum=0;$('shares').innerHTML=rows.map(r=>{let each=distributable*r.share/r.count;sum+=each*r.count;return `<div class="row"><span>${r.name} · ${r.count} জন<br><small>${(r.share*100).toFixed(2)}% সম্মিলিত</small></span><b>${money(each)}<br><small>প্রতি জন</small></b></div>`}).join('');
+ $('netResult').textContent=money(distributable);$('willLimit').textContent=money(limit);$('distributed').textContent=money(sum);
+ $('resultNote').textContent='ধরা হয়েছে, উল্লেখিত ব্যক্তিরাই প্রাসঙ্গিক ওয়ারিশ এবং সম্পত্তি সম্পূর্ণ মৃত ব্যক্তির মালিকানাধীন। একাধিক স্ত্রী হলে তাঁদের সম্মিলিত অংশ সমান ভাগ হবে।';$('result').style.display='block';
+}
+$('calculate').onclick=calculate;
+$('reset').onclick=()=>{['estate','funeral','debt','will'].forEach(id=>$(id).value='');['sons','daughters'].forEach(id=>$(id).value='0');$('wives').value='1';gender='male';document.querySelectorAll('[data-gender]').forEach(b=>b.classList.toggle('active',b.dataset.gender==='male'));for(const n of ['spouse','father','mother'])document.querySelector(`input[name="${n}"][value="no"]`).checked=true;$('spouseLabel').textContent='স্ত্রী জীবিত?';$('wivesWrap').style.display='none';$('error').style.display='none';$('result').style.display='none'};
+</script>
+</body></html>
