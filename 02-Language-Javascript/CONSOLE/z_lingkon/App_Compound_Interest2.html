@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compound Interest | Lingkon Academy</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#f1f4f8;
+ color:#182b40;
+ padding:12px;
+}
+.app{
+ max-width:390px;
+ margin:12px auto;
+ background:white;
+ border:1px solid #e4e9ef;
+ border-radius:12px;
+ overflow:hidden;
+}
+header{
+ background:#102c45;
+ color:white;
+ padding:13px 15px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+header b{font-size:15px}
+header span{color:#49d6a3}
+header small{font-size:9px;color:#b9c9d8}
+.content{padding:14px}
+h1{font-size:17px;margin-bottom:12px}
+.inputs{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+}
+label{
+ display:block;
+ font-size:10px;
+ font-weight:bold;
+ color:#68778a;
+ margin-bottom:5px;
+}
+input{
+ width:100%;
+ min-width:0;
+ padding:10px 8px;
+ border:1px solid #dce3eb;
+ border-radius:6px;
+ font-size:13px;
+ outline:none;
+}
+input:focus{border-color:#087e62}
+.actions{
+ display:flex;
+ gap:8px;
+}
+button{
+ flex:1;
+ margin-top:12px;
+ padding:11px;
+ border:0;
+ border-radius:6px;
+ font-size:13px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.calculate{
+ background:#087e62;
+ color:white;
+}
+.clear{
+ background:#edf1f5;
+ color:#526174;
+}
+button:active{opacity:.85}
+.output{
+ margin-top:13px;
+ background:#102c45;
+ color:white;
+ border-radius:8px;
+ padding:13px;
+}
+.output small{font-size:10px;color:#b9c9d8}
+.output h2{
+ color:#49d6a3;
+ font-size:25px;
+ margin-top:5px;
+ overflow-wrap:anywhere;
+}
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+ margin-top:9px;
+}
+.stat{
+ background:#f5f8fa;
+ border:1px solid #edf0f4;
+ padding:10px;
+ border-radius:7px;
+ min-width:0;
+}
+.stat small{font-size:10px;color:#788597}
+.stat strong{
+ display:block;
+ font-size:14px;
+ margin-top:5px;
+ overflow-wrap:anywhere;
+}
+.green{color:#087e62}
+.error{font-size:10px;color:#dc3545;margin-top:7px}
+footer{
+ text-align:center;
+ padding:10px;
+ border-top:1px solid #edf0f4;
+ color:#8995a4;
+ font-size:9px;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<header>
+ <b>Lingkon <span>Academy</span></b>
+ <small>FINANCE · BD</small>
+</header>
+
+<div class="content">
+ <h1>Compound Interest Calculator</h1>
+
+ <div class="inputs">
+  <div>
+   <label>Initial Amount (৳)</label>
+   <input id="p" type="number" min="0" placeholder="0">
+  </div>
+
+  <div>
+   <label>Monthly Deposit (৳) *</label>
+   <input id="m" type="number" min="0" placeholder="Enter amount">
+  </div>
+
+  <div>
+   <label>Annual Rate (%)</label>
+   <input id="r" type="number" min="0" max="100" step="0.01" placeholder="0">
+  </div>
+
+  <div>
+   <label>Duration (Years) *</label>
+   <input id="y" type="number" min="1" max="100" step="1" placeholder="Enter years">
+  </div>
+ </div>
+
+ <div class="actions">
+  <button class="calculate" onclick="calculate()">Calculate</button>
+  <button class="clear" onclick="clearApp()">Clear</button>
+ </div>
+
+ <div class="error" id="error"></div>
+
+ <div class="output">
+  <small>Future Value</small>
+  <h2 id="future">৳0</h2>
+ </div>
+
+ <div class="stats">
+  <div class="stat">
+   <small>Total Investment</small>
+   <strong id="invested">৳0</strong>
+  </div>
+
+  <div class="stat">
+   <small>Interest Earned</small>
+   <strong class="green" id="interest">৳0</strong>
+  </div>
+ </div>
+</div>
+
+<footer>Developed by Lingkon Academy</footer>
+
+</div>
+
+<script>
+function money(n){
+ return "৳"+Math.round(n).toLocaleString("en-BD");
+}
+
+function calculate(){
+
+ var p=document.getElementById("p").value;
+ var m=document.getElementById("m").value;
+ var r=document.getElementById("r").value;
+ var y=document.getElementById("y").value;
+
+ var e=document.getElementById("error");
+ e.textContent="";
+
+ if(m===""||y===""){
+  e.textContent="Monthly Deposit and Duration are required.";
+  return;
+ }
+
+ p=p===""?0:Number(p);
+ m=Number(m);
+ r=r===""?0:Number(r);
+ y=Number(y);
+
+ if(![p,m,r,y].every(Number.isFinite)||
+ p<0||m<=0||r<0||r>100||
+ y<1||y>100||!Number.isInteger(y)){
+  e.textContent="Please enter valid values.";
+  return;
+ }
+
+ var balance=p;
+ var invested=p;
+ var monthlyRate=r/1200;
+
+ for(var i=0;i<y*12;i++){
+  balance*=1+monthlyRate;
+  balance+=m;
+  invested+=m;
+ }
+
+ document.getElementById("future").textContent=money(balance);
+ document.getElementById("invested").textContent=money(invested);
+ document.getElementById("interest").textContent=money(balance-invested);
+}
+
+function clearApp(){
+
+ document.getElementById("p").value="";
+ document.getElementById("m").value="";
+ document.getElementById("r").value="";
+ document.getElementById("y").value="";
+
+ document.getElementById("future").textContent="৳0";
+ document.getElementById("invested").textContent="৳0";
+ document.getElementById("interest").textContent="৳0";
+ document.getElementById("error").textContent="";
+}
+</script>
+
+</body>
+</html>
