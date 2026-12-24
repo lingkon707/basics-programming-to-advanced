@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator | Lingkon Academy</title>
+<style>
+:root{--navy:#102C45;--green:#087E62;--mint:#49D6A3;--bg:#F1F4F8;--white:#fff;--text:#182B40;--muted:#788597;--line:#E5EAF0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);font-family:Arial,sans-serif;color:var(--text);display:flex;justify-content:center;align-items:flex-start;padding:24px 14px}
+.app{width:100%;max-width:390px;background:var(--white);border-radius:18px;overflow:hidden;box-shadow:0 12px 34px rgba(16,44,69,.10)}
+.header{height:48px;background:var(--navy);display:flex;align-items:center;padding:0 17px;gap:10px;color:white}
+.brand-mark{width:24px;height:24px;border-radius:7px;background:var(--mint);color:var(--navy);font-weight:800;display:grid;place-items:center;font-size:15px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.2px}
+.main{padding:18px}
+.heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+h1{font-size:20px;margin:0;color:var(--navy);letter-spacing:-.4px}
+.tag{font-size:10px;color:var(--green);background:#E8F8F2;padding:5px 8px;border-radius:20px;font-weight:700}
+.display{background:#F5F8FA;border:1px solid var(--line);border-radius:13px;padding:14px 15px 12px;text-align:right;min-height:100px;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:13px}
+.expression{font-size:13px;color:var(--muted);min-height:17px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.value{font-size:34px;font-weight:700;line-height:1.25;color:var(--navy);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+button{font:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.key{height:54px;border-radius:11px;background:#F1F4F7;color:var(--text);font-size:18px;font-weight:600;transition:transform .08s,filter .15s}
+.key:active{transform:scale(.96);filter:brightness(.96)}
+.key.utility{background:#E8EEF3;color:var(--navy);font-size:15px}
+.key.operator{background:#E8F6F1;color:var(--green);font-size:20px}
+.key.equals{background:var(--green);color:white;font-size:22px}
+.key.zero{grid-column:span 2}
+.status{height:17px;margin-top:10px;font-size:11px;color:#C04444;text-align:center}
+.footer{text-align:center;padding:0 12px 15px;color:var(--muted);font-size:10px}
+@media(max-width:360px){body{padding:12px 8px}.main{padding:14px}.key{height:50px}.value{font-size:30px}}
+</style>
+</head>
+<body>
+<main class="app" aria-label="Calculator application">
+  <header class="header"><div class="brand-mark">L</div><div class="brand">LINGKON ACADEMY</div></header>
+  <section class="main">
+    <div class="heading"><h1>Calculator</h1><span class="tag">STANDARD</span></div>
+    <section class="display" aria-live="polite">
+      <div class="expression" id="expression"></div>
+      <div class="value" id="display">0</div>
+    </section>
+    <section class="keys" aria-label="Calculator keys">
+      <button class="key utility" data-action="clear">AC</button>
+      <button class="key utility" data-action="sign">+/−</button>
+      <button class="key utility" data-action="percent">%</button>
+      <button class="key operator" data-operator="÷">÷</button>
+
+      <button class="key" data-number="7">7</button>
+      <button class="key" data-number="8">8</button>
+      <button class="key" data-number="9">9</button>
+      <button class="key operator" data-operator="×">×</button>
+
+      <button class="key" data-number="4">4</button>
+      <button class="key" data-number="5">5</button>
+      <button class="key" data-number="6">6</button>
+      <button class="key operator" data-operator="−">−</button>
+
+      <button class="key" data-number="1">1</button>
+      <button class="key" data-number="2">2</button>
+      <button class="key" data-number="3">3</button>
+      <button class="key operator" data-operator="+">+</button>
+
+      <button class="key utility zero" data-number="0">0</button>
+      <button class="key" data-action="decimal">.</button>
+      <button class="key equals" data-action="equals">=</button>
+    </section>
+    <div class="status" id="status" role="status"></div>
+  </section>
+  <footer class="footer">Developed by Lingkon Academy</footer>
+</main>
+<script>
+(function(){
+  var display = document.getElementById("display");
+  var expression = document.getElementById("expression");
+  var status = document.getElementById("status");
+  var current = "0", previous = null, operator = null, fresh = false;
+
+  function render(){ display.textContent = current; }
+  function clearStatus(){ status.textContent = ""; }
+  function format(n){
+    if(!isFinite(n)) return "Error";
+    if(Math.abs(n) > 999999999999) return String(Number(n.toPrecision(10)));
+    return String(Number(n.toPrecision(12)));
+  }
+  function calculate(a,b,op){
+    if(op === "+") return a+b;
+    if(op === "−") return a-b;
+    if(op === "×") return a*b;
+    if(op === "÷") return b===0 ? NaN : a/b;
+    return b;
+  }
+  function inputNumber(n){
+    clearStatus();
+    if(fresh){ current=n; fresh=false; }
+    else if(current==="0") current=n;
+    else if(current.length<16) current+=n;
+    render();
+  }
+  function chooseOperator(op){
+    clearStatus();
+    var value=Number(current);
+    if(operator && !fresh){
+      var result=calculate(previous,value,operator);
+      if(!isFinite(result)){ showError(); return; }
+      current=format(result); render();
+    }
+    previous=Number(current); operator=op; fresh=true;
+    expression.textContent=current+" "+op;
+  }
+  function equals(){
+    if(operator===null || previous===null) return;
+    var left=previous, right=Number(current), op=operator;
+    var result=calculate(left,right,op);
+    expression.textContent=format(left)+" "+op+" "+format(right)+" =";
+    if(!isFinite(result)){ showError(); return; }
+    current=format(result); previous=null; operator=null; fresh=true; render(); clearStatus();
+  }
+  function showError(){
+    current="0"; previous=null; operator=null; fresh=true; render();
+    status.textContent="Cannot divide by zero.";
+  }
+  function action(name){
+    clearStatus();
+    if(name==="clear"){ current="0"; previous=null; operator=null; fresh=false; expression.textContent=""; }
+    if(name==="decimal"){
+      if(fresh){ current="0."; fresh=false; }
+      else if(current.indexOf(".")===-1) current+=".";
+    }
+    if(name==="sign" && Number(current)!==0) current= current.charAt(0)==="-" ? current.slice(1) : "-"+current;
+    if(name==="percent") current=format(Number(current)/100);
+    if(name==="backspace" && !fresh) current=current.length>1 ? current.slice(0,-1) : "0";
+    if(name==="equals") equals();
+    render();
+  }
+  document.querySelector(".keys").addEventListener("click",function(event){
+    var button=event.target.closest("button");
+    if(!button) return;
+    if(button.dataset.number!==undefined) inputNumber(button.dataset.number);
+    else if(button.dataset.operator) chooseOperator(button.dataset.operator);
+    else if(button.dataset.action) action(button.dataset.action);
+  });
+  document.addEventListener("keydown",function(event){
+    var key=event.key;
+    if(/^[0-9]$/.test(key)) inputNumber(key);
+    else if(key===".") action("decimal");
+    else if(key==="+") chooseOperator("+");
+    else if(key==="-") chooseOperator("−");
+    else if(key==="*") chooseOperator("×");
+    else if(key==="/"){ event.preventDefault(); chooseOperator("÷"); }
+    else if(key==="Enter" || key==="=") { event.preventDefault(); action("equals"); }
+    else if(key==="Escape") action("clear");
+    else if(key==="Backspace") action("backspace");
+    else if(key==="%") action("percent");
+  });
+  render();
+})();
+</script>
+</body>
+</html>
