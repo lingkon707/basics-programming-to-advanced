@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compound Interest | Lingkon Academy</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:Arial,sans-serif;
+    background:#f3f6fa;
+    color:#182338;
+    min-height:100vh;
+}
+header{
+    background:#102c45;
+    color:white;
+    padding:14px 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+header b{font-size:17px}
+header span{color:#49d6a3}
+header small{font-size:10px;color:#b9c9d8}
+main{
+    max-width:520px;
+    margin:22px auto;
+    padding:0 14px;
+}
+.heading{margin-bottom:15px}
+.heading h1{font-size:21px;margin-bottom:5px}
+.heading p{font-size:12px;color:#7b8796}
+.card{
+    background:white;
+    border:1px solid #e5eaf0;
+    border-radius:11px;
+    padding:16px;
+    margin-bottom:12px;
+}
+.card-title{
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:13px;
+}
+.inputs{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+.field label{
+    display:block;
+    font-size:11px;
+    font-weight:bold;
+    color:#637184;
+    margin-bottom:6px;
+}
+.field input{
+    width:100%;
+    min-width:0;
+    padding:11px 9px;
+    border:1px solid #dce3eb;
+    border-radius:7px;
+    outline:none;
+    font-size:14px;
+    color:#182338;
+}
+.field input:focus{border-color:#087e62}
+.actions{
+    display:flex;
+    gap:9px;
+    margin-top:14px;
+}
+button{
+    padding:12px;
+    border-radius:7px;
+    border:none;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.calculate{
+    flex:1;
+    background:#087e62;
+    color:white;
+}
+.reset{
+    background:#edf1f5;
+    color:#526174;
+    padding-left:17px;
+    padding-right:17px;
+}
+.error{
+    color:#dc3545;
+    font-size:11px;
+    margin-top:9px;
+}
+.result{
+    background:#102c45;
+    color:white;
+    border-radius:11px;
+    padding:17px;
+    margin-bottom:12px;
+}
+.result small{color:#b9c9d8;font-size:11px}
+.result h2{
+    color:#49d6a3;
+    font-size:28px;
+    margin-top:7px;
+    overflow-wrap:anywhere;
+}
+.result p{
+    color:#b9c9d8;
+    font-size:11px;
+    margin-top:6px;
+}
+.summary{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+.stat{
+    background:white;
+    border:1px solid #e5eaf0;
+    border-radius:9px;
+    padding:13px;
+    min-width:0;
+}
+.stat small{
+    font-size:11px;
+    color:#788597;
+}
+.stat strong{
+    display:block;
+    font-size:17px;
+    margin-top:7px;
+    overflow-wrap:anywhere;
+}
+.green{color:#087e62}
+footer{
+    text-align:center;
+    font-size:10px;
+    color:#8995a4;
+    padding:12px;
+}
+@media(max-width:360px){
+    main{margin:15px auto}
+    .card{padding:13px}
+    .field input{font-size:13px}
+    .stat{padding:10px}
+    .stat strong{font-size:15px}
+    .result h2{font-size:24px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <b>Lingkon <span>Academy</span></b>
+    <small>FINANCE TOOL · BD</small>
+</header>
+
+<main>
+
+    <div class="heading">
+        <h1>Compound Interest</h1>
+        <p>Calculate your investment growth.</p>
+    </div>
+
+    <section class="card">
+        <div class="card-title">Investment Details</div>
+
+        <div class="inputs">
+            <div class="field">
+                <label>Initial Amount (৳)</label>
+                <input type="number" id="principal" min="0" placeholder="0">
+            </div>
+
+            <div class="field">
+                <label>Monthly Deposit (৳)</label>
+                <input type="number" id="monthly" min="0" placeholder="0">
+            </div>
+
+            <div class="field">
+                <label>Annual Rate (%)</label>
+                <input type="number" id="rate" min="0" max="100" step="0.01" placeholder="0">
+            </div>
+
+            <div class="field">
+                <label>Duration (Years)</label>
+                <input type="number" id="years" min="1" max="100" step="1" placeholder="0">
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="calculate" onclick="calculate()">Calculate</button>
+            <button class="reset" onclick="resetApp()">Reset</button>
+        </div>
+
+        <div class="error" id="error"></div>
+    </section>
+
+    <section class="result">
+        <small>Estimated Future Value</small>
+        <h2 id="future">৳0</h2>
+        <p>Including principal, monthly savings and interest</p>
+    </section>
+
+    <section class="summary">
+
+        <div class="stat">
+            <small>Total Investment</small>
+            <strong id="invested">৳0</strong>
+        </div>
+
+        <div class="stat">
+            <small>Interest Earned</small>
+            <strong class="green" id="interest">৳0</strong>
+        </div>
+
+        <div class="stat">
+            <small>Annual Rate</small>
+            <strong id="rateResult">0%</strong>
+        </div>
+
+        <div class="stat">
+            <small>Duration</small>
+            <strong id="period">0 Years</strong>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>Developed by Lingkon Academy</footer>
+
+<script>
+function money(value){
+    return "৳"+Math.round(value).toLocaleString("en-BD");
+}
+
+function calculate(){
+
+    var p = document.getElementById("principal").value;
+    var m = document.getElementById("monthly").value;
+    var r = document.getElementById("rate").value;
+    var y = document.getElementById("years").value;
+
+    var error = document.getElementById("error");
+
+    error.textContent = "";
+
+    if(p==="" || m==="" || r==="" || y===""){
+        error.textContent="Please complete all fields.";
+        return;
+    }
+
+    p=Number(p);
+    m=Number(m);
+    r=Number(r);
+    y=Number(y);
+
+    if(!Number.isFinite(p) || !Number.isFinite(m) ||
+       !Number.isFinite(r) || !Number.isFinite(y) ||
+       p<0 || m<0 || r<0 || r>100 ||
+       y<1 || y>100 || !Number.isInteger(y)){
+        error.textContent="Please enter valid values.";
+        return;
+    }
+
+    var balance=p;
+    var invested=p;
+    var monthlyRate=r/1200;
+    var months=y*12;
+
+    for(var i=0;i<months;i++){
+        balance*=1+monthlyRate;
+        balance+=m;
+        invested+=m;
+    }
+
+    document.getElementById("future").textContent=money(balance);
+    document.getElementById("invested").textContent=money(invested);
+    document.getElementById("interest").textContent=money(balance-invested);
+    document.getElementById("rateResult").textContent=r+"%";
+    document.getElementById("period").textContent=y+" Years";
+}
+
+function resetApp(){
+
+    document.getElementById("principal").value="";
+    document.getElementById("monthly").value="";
+    document.getElementById("rate").value="";
+    document.getElementById("years").value="";
+
+    document.getElementById("future").textContent="৳0";
+    document.getElementById("invested").textContent="৳0";
+    document.getElementById("interest").textContent="৳0";
+    document.getElementById("rateResult").textContent="0%";
+    document.getElementById("period").textContent="0 Years";
+    document.getElementById("error").textContent="";
+}
+</script>
+
+</body>
+</html>
