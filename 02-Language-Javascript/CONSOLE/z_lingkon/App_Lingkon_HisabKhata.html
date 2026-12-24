@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102C45">
+<title>Lingkon Hisab Khata</title>
+<style>
+:root{--navy:#102C45;--green:#087E62;--mint:#49D6A3;--bg:#F1F4F8;--muted:#788597;--line:#E5EAF0;--red:#D94B4B}
+*{box-sizing:border-box}
+body{margin:0;padding:8px;background:var(--bg);font:14px Arial,sans-serif;color:#182B40}
+.app{width:100%;max-width:390px;margin:0 auto}
+header{height:42px;background:var(--navy);color:#fff;border-radius:10px;padding:0 11px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.logo{width:25px;height:25px;border-radius:7px;background:var(--mint);color:var(--navy);display:grid;place-items:center;font-weight:800}
+.brand{font-size:9px;color:#B8C8D6;letter-spacing:.5px}
+h1{font-size:15px;margin:1px 0 0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+.entry-form{display:grid;grid-template-columns:1fr 104px 70px;gap:6px;align-items:end}
+label{display:block;font-size:9px;font-weight:700;color:var(--muted);margin:0 0 4px}
+input{width:100%;height:35px;border:1px solid #DCE4EB;border-radius:7px;padding:0 8px;font-size:13px;min-width:0;outline:none;background:#fff;color:var(--navy)}
+input:focus{border-color:var(--green)}
+button{height:35px;border:0;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
+.add{background:var(--green);color:#fff;padding:0 8px}
+.message{font-size:10px;color:var(--red);min-height:0;margin-top:4px}
+.message:empty{display:none}
+.list-panel{padding:0 10px 9px}
+.list-top{height:34px;display:flex;align-items:center;justify-content:space-between}
+h2{font-size:12px;margin:0;color:var(--navy)}
+.count{font-size:10px;color:var(--muted)}
+.clear{height:23px;padding:0 7px;margin-left:7px;background:#FFF0F0;color:var(--red);font-size:10px}
+.list{max-height:126px;overflow-y:auto}
+.empty{padding:14px 2px;text-align:center;color:var(--muted);font-size:11px}
+.item{min-height:32px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto 26px;align-items:center;gap:8px;font-size:12px}
+.item-name{overflow-wrap:anywhere}
+.item-amount{font-weight:700;white-space:nowrap}
+.del{height:23px;width:25px;padding:0;background:#FFF0F0;color:var(--red);font-size:15px}
+.total{height:34px;margin-top:7px;padding:0 9px;background:var(--navy);color:#fff;border-radius:7px;display:flex;align-items:center;justify-content:space-between;font-size:11px}
+.total strong{font-size:15px;color:var(--mint)}
+.wallet{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.wallet input{height:34px}
+.stat{height:49px;background:#F3F7F8;border-radius:7px;padding:7px 9px;display:flex;flex-direction:column;justify-content:center}
+.stat span{font-size:9px;color:var(--muted);margin-bottom:3px}
+.stat strong{font-size:14px;color:var(--green)}
+.stat.negative strong{color:var(--red)}
+footer{text-align:center;font-size:9px;color:var(--muted);padding:0 0 2px}
+@media(max-width:340px){.entry-form{grid-template-columns:1fr 88px 64px;gap:4px}.panel{padding:8px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="logo">L</div><div><div class="brand">LINGKON ACADEMY</div><h1>Hisab Khata</h1></div></header>
+
+<section class="panel">
+<form id="form" class="entry-form" novalidate>
+  <div><label for="name">NAME (OPTIONAL)</label><input id="name" maxlength="45" placeholder="Expense name"></div>
+  <div><label for="amount">AMOUNT ৳</label><input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
+  <button class="add" type="submit">+ Add</button>
+</form>
+<div id="message" class="message" role="alert"></div>
+</section>
+
+<section class="panel list-panel">
+  <div class="list-top"><h2>Expenses</h2><div style="display:flex;align-items:center"><span class="count" id="count">0 entries</span><button class="clear" id="clear" type="button">Clear</button></div></div>
+  <div class="list" id="list"><div class="empty">No expenses added</div></div>
+  <div class="total"><span>Total cost</span><strong id="total">৳0.00</strong></div>
+</section>
+
+<section class="panel">
+  <div class="wallet">
+    <div><label for="wallet">MY WALLET ৳</label><input id="wallet" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Wallet amount"></div>
+    <div class="stat" id="balanceBox"><span>REMAINING</span><strong id="remaining">৳0.00</strong></div>
+  </div>
+</section>
+<footer>Developed by Lingkon Academy</footer>
+</main>
+<script>
+(() => {
+ const $=id=>document.getElementById(id), key="lingkon-hisab-mini-v2";
+ let rows=[],wallet="";
+ const money=n=>"৳"+Number(n||0).toLocaleString("en-BD",{minimumFractionDigits:2,maximumFractionDigits:2});
+ function save(){try{localStorage.setItem(key,JSON.stringify({rows,wallet}))}catch(e){}}
+ function render(){
+  const list=$("list");list.replaceChildren();
+  if(!rows.length){const e=document.createElement("div");e.className="empty";e.textContent="No expenses added";list.append(e)}
+  rows.forEach(r=>{
+   const line=document.createElement("div");line.className="item";
+   const name=document.createElement("span");name.className="item-name";name.textContent=r.name||"—";
+   const amount=document.createElement("span");amount.className="item-amount";amount.textContent=money(r.amount);
+   const del=document.createElement("button");del.type="button";del.className="del";del.textContent="×";del.setAttribute("aria-label","Delete entry");
+   del.onclick=()=>{rows=rows.filter(x=>x.id!==r.id);save();render()};
+   line.append(name,amount,del);list.append(line);
+  });
+  const sum=rows.reduce((s,r)=>s+Number(r.amount),0),left=(Number(wallet)||0)-sum;
+  $("count").textContent=rows.length+" "+(rows.length===1?"entry":"entries");
+  $("total").textContent=money(sum);$("remaining").textContent=money(left);
+  $("balanceBox").classList.toggle("negative",left<0);
+ }
+ $("form").addEventListener("submit",e=>{
+  e.preventDefault();const amount=Number($("amount").value);
+  if(!Number.isFinite(amount)||amount<=0){$("message").textContent="Enter an amount above zero.";return}
+  rows.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),name:$("name").value.trim(),amount});
+  $("name").value="";$("amount").value="";$("message").textContent="";save();render();$("amount").focus();
+ });
+ $("amount").addEventListener("input",()=>$("message").textContent="");
+ $("clear").addEventListener("click",()=>{
+  if(!rows.length && !wallet) return;
+  rows=[];wallet="";$("wallet").value="";save();render();
+ });
+ $("wallet").addEventListener("input",()=>{wallet=$("wallet").value;save();render()});
+ try{const data=JSON.parse(localStorage.getItem(key)||"{}");rows=Array.isArray(data.rows)?data.rows.filter(r=>r&&Number(r.amount)>0):[];wallet=data.wallet??""}catch(e){}
+ $("wallet").value=wallet;render();
+})();
+</script>
+</body>
+</html>
