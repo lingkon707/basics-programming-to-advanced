@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102C45">
+<title>মুসলিম উত্তরাধিকার ক্যালকুলেটর | Lingkon Academy</title>
+<style>
+:root{--navy:#102C45;--green:#087E62;--mint:#49D6A3;--bg:#F1F4F8;--muted:#788597;--line:#E3E9EF;--red:#C83F49}
+*{box-sizing:border-box}
+body{margin:0;padding:8px;background:var(--bg);color:#182B40;font-family:Arial,"Noto Sans Bengali",sans-serif}
+.app{max-width:390px;width:100%;margin:0 auto}
+header{background:var(--navy);color:#fff;border-radius:10px;padding:9px 11px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.logo{width:27px;height:27px;display:grid;place-items:center;background:var(--mint);color:var(--navy);font-weight:800;border-radius:7px;font-size:15px;flex:none}
+.brand{font-size:9px;color:#B8C8D6;letter-spacing:.4px}
+h1{font-size:14px;line-height:1.35;margin:2px 0 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px;margin-bottom:8px}
+.heading{font-size:12px;font-weight:700;color:var(--navy);margin:0 0 8px}
+.land{margin-bottom:8px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:4px}
+input{width:100%;height:35px;border:1px solid #DCE4EB;border-radius:7px;padding:0 7px;font-size:14px;color:var(--navy);background:#fff;outline:none;min-width:0}
+input:focus{border-color:var(--green);box-shadow:0 0 0 2px #087e621a}
+ .actions{display:grid;grid-template-columns:1fr 76px;gap:6px}
+button{width:100%;height:34px;border:0;border-radius:7px;background:var(--green);color:#fff;font-size:12px;font-weight:700;margin-top:8px;cursor:pointer}
+button.reset{background:#E9EEF2;color:var(--navy)}
+.error{font-size:10px;color:var(--red);margin-top:5px}
+.error:empty{display:none}
+.result{display:none}.result.show{display:block}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:8px}
+.stat{background:#F2F6F7;border-radius:7px;padding:7px 4px;text-align:center;min-width:0}
+.stat span{display:block;font-size:9px;color:var(--muted);margin-bottom:3px}
+.stat strong{font-size:13px;color:var(--green);overflow-wrap:anywhere}
+.result-list{display:grid;gap:5px}
+.result-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 8px;border:1px solid var(--line);border-radius:7px;font-size:11px}
+.result-row strong{color:var(--navy);font-size:12px;white-space:nowrap}
+.note{font-size:9px;line-height:1.45;color:var(--muted);margin:7px 1px 0}
+footer{text-align:center;font-size:9px;color:var(--muted);padding:0 0 2px}
+@media(max-width:340px){body{padding:6px}.card{padding:8px}.fields{gap:4px}label{font-size:9px}input{padding:0 5px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="logo">L</div><div><div class="brand">LINGKON ACADEMY</div><h1>মুসলিম উত্তরাধিকার ক্যালকুলেটর</h1></div></header>
+
+<section class="card">
+<h2 class="heading">সম্পত্তি ও ওয়ারিশের সংখ্যা</h2>
+<form id="calcForm" novalidate>
+ <div class="land">
+  <label for="land">মোট জমির পরিমাণ (শতাংশ)</label>
+  <input id="land" type="number" min="0.0001" step="any" inputmode="decimal" placeholder="মোট জমি লিখুন" required>
+ </div>
+ <div class="fields">
+  <div><label for="wives">স্ত্রী সংখ্যা</label><input id="wives" type="number" min="0" step="1" inputmode="numeric" placeholder="০"></div>
+  <div><label for="sons">ছেলে সংখ্যা</label><input id="sons" type="number" min="0" step="1" inputmode="numeric" placeholder="০"></div>
+  <div><label for="daughters">মেয়ে সংখ্যা</label><input id="daughters" type="number" min="0" step="1" inputmode="numeric" placeholder="০"></div>
+ </div>
+ <div class="actions"><button type="submit">হিসাব করুন</button><button class="reset" type="reset">রিসেট</button></div>
+ <div class="error" id="error" role="alert"></div>
+</form>
+</section>
+
+<section class="card result" id="result" aria-live="polite">
+ <h2 class="heading">জমির বণ্টন (শতাংশ)</h2>
+ <div class="summary">
+  <div class="stat"><span>স্ত্রীদের মোট</span><strong id="wifeTotal">০</strong></div>
+  <div class="stat"><span>সন্তানদের মোট</span><strong id="childTotal">০</strong></div>
+  <div class="stat"><span>ছেলে সন্তান মোট</span><strong id="sonTotal">০</strong></div>
+  <div class="stat"><span>মেয়ে সন্তান মোট</span><strong id="daughterTotal">০</strong></div>
+  <div class="stat"><span>মোট জমি</span><strong id="allTotal">০</strong></div>
+ </div>
+ <div class="result-list" id="details"></div>
+ <p class="note" id="note"></p>
+</section>
+<footer>Developed by Lingkon Academy</footer>
+</main>
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ const fmt=n=>Number(n).toLocaleString("bn-BD",{maximumFractionDigits:4})+" শতাংশ";
+ $("calcForm").addEventListener("reset",()=>{
+  $("error").textContent="";$("result").classList.remove("show");$("details").replaceChildren();
+ });
+ $("calcForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const land=Number($("land").value),w=Number($("wives").value),s=Number($("sons").value),d=Number($("daughters").value);
+  const error=$("error"),result=$("result");
+  error.textContent="";result.classList.remove("show");
+  if($("land").value.trim()===""||!Number.isFinite(land)||land<=0){error.textContent="মোট জমির পরিমাণ ০-এর বেশি লিখুন।";return}
+  const inputs=[["স্ত্রী",$("wives").value,w],["ছেলে",$("sons").value,s],["মেয়ে",$("daughters").value,d]];
+  for(const [label,raw,value] of inputs){
+   if(raw.trim()===""||!Number.isInteger(value)||value<0){error.textContent=label+" সংখ্যা ০ বা তার বেশি পূর্ণসংখ্যা হতে হবে।";return}
+  }
+  if(w+s+d===0){error.textContent="কমপক্ষে একজন ওয়ারিশের সংখ্যা দিন।";return}
+  if(s+d===0){error.textContent="এই নিয়মে সন্তানদের মধ্যে বণ্টনের জন্য অন্তত একজন ছেলে বা মেয়ে প্রয়োজন।";return}
+
+  const wifePool=w>0?land/8:0;
+  const childPool=land-wifePool;
+  const units=2*s+d;
+  const oneUnit=childPool/units;
+  const perWife=w>0?wifePool/w:0;
+  const perSon=s>0?oneUnit*2:0;
+  const perDaughter=d>0?oneUnit:0;
+
+  $("wifeTotal").textContent=fmt(wifePool);
+  $("childTotal").textContent=fmt(childPool);
+  $("sonTotal").textContent=fmt(perSon*s);
+  $("daughterTotal").textContent=fmt(perDaughter*d);
+  $("allTotal").textContent=fmt(land);
+  const details=$("details");details.replaceChildren();
+  const add=(label,value)=>{
+   const row=document.createElement("div");row.className="result-row";
+   const a=document.createElement("span");a.textContent=label;
+   const b=document.createElement("strong");b.textContent=fmt(value);
+   row.append(a,b);details.append(row);
+  };
+  if(w>0)add("প্রতি স্ত্রী ("+w+" জন)",perWife);
+  if(s>0)add("প্রতি ছেলে ("+s+" জন)",perSon);
+  if(d>0)add("প্রতি মেয়ে ("+d+" জন)",perDaughter);
+  $("note").textContent=(w>0?"স্ত্রীদের জন্য মোট জমির ১/৮; একাধিক স্ত্রী হলে তাঁদের মধ্যে সমান ভাগ। ":"স্ত্রী না থাকায় সম্পূর্ণ জমি সন্তানদের মধ্যে বণ্টন। ")+
+   "অবশিষ্ট জমিতে প্রতি ছেলে ২ ভাগ এবং প্রতি মেয়ে ১ ভাগ পাবে।";
+  result.classList.add("show");
+ });
+})();
+</script>
+</body>
+</html>
