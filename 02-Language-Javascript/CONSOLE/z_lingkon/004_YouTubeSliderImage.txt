@@ -1,0 +1,46 @@
+Make an jpg/png file - 16:9 framework.
+background color #FFFFFF any 
+text color #blue or green. Blue & Green.
+
+Heading is Bold = How to get Jobs 
+
+Create an - Decision Trees - where - Application, Interview, viva, police verification, Appointment Letter , Joining 
+ 
+
+( Purpose: YouTube videos making. Disclaimer: don't add additional any text.
+MakeSure : Bangla font don't broke. ভেঙ্গে যাতে না যায়)
+
+#102C45 #087E62 #49D6A3 #F1F4F8 #FFFFFF
+
+1. DATA & STATISTICS
+Charts  Pie Charts  Bar Charts  Line Graphs  Percentage Indicators  Numerical Comparisons  Statistical Data  Growth Indicators  Decline Indicators  Data Visualization  Ranking Tables  Leaderboards  Ratios  Fractions  Average Indicators  Probability Indicators  Before vs After
+
+2. DIAGRAMS & STRUCTURES
+Diagrams  Flowcharts  Mind Maps  Concept Maps  Process Diagrams  Organizational Charts  Hierarchy Diagrams  Venn Diagrams  Comparison Tables  Classification Systems  Step-by-Step Guides  Cause-and-Effect Diagrams  Problem-Solution Diagrams  Decision Trees  Cycle Diagrams  Pyramid Diagrams  Funnel Diagrams
+
+3. TIMELINE & PROGRESS
+Timelines  Historical Timelines  Milestones  Progress Bars  Countdown Timers  Count-Up Animations  Achievement Indicators  Goal Tracking  Target vs Achievement  Growth Milestones  Percentage Completion  Yearly Comparisons  Monthly Comparisons  Performance Meters  Level Indicators  Roadmaps
+
+4. GEOGRAPHY & MAPS
+Maps  World Maps  Country Maps  Regional Maps  Political Maps  Population Maps  Heat Maps  Location Markers  Route Animations  Geographic Comparisons  Border Highlights  Zoom-in Map Effects  Zoom-out Map Effects
+
+5. TYPOGRAPHY & TEXT
+Headlines  Subheadings  Key Points  Quotes  Definitions  Bullet Points  Numbered Lists  Text Animations  Kinetic Typography  Word Highlighting  Captions  Subtitles  On-Screen Questions  Text Comparisons  Facts and Figures  Callout Text  Chapter Titles
+
+6. VISUAL EFFECTS & TRANSITIONS
+Split-Screen  Picture-in-Picture  Zoom-in  Zoom-out  Camera Pan  Parallax Effect  Ken Burns Effect  Mask Transitions  Screen Wipe  Animated Highlights  Spotlight Effect  Blur and Focus  Freeze Frames  Slow Motion  Speed Ramping  Motion Tracking  Object Tracking  Background Removal  Image Layering  Cinematic Overlays
+
+7. ILLUSTRATIONS & GRAPHICS
+Icons  Symbols  2D Illustrations  3D Illustrations  Character Illustrations  Silhouettes  Stick Figures  Animated Objects  Product Images  Historical Photographs  Newspaper Clippings  Document Screenshots  Real-World Photographs  Editorial Illustrations
+
+8. ANALYSIS & COMPARISONS
+SWOT Analysis  Pros and Cons  Advantages and Disadvantages  Risk Analysis  Cost-Benefit Analysis  Decision Matrix  Comparison Matrix  Ranking System  Scorecards  Evaluation Indicators  Performance Dashboards  Correlation Diagrams  Prediction Charts  Scenario Comparisons
+
+9. DOCUMENTARY & NEWS ELEMENTS
+News Headlines  Newspaper Layouts  Magazine Layouts  Archive Footage  Historical Records  Official Documents  Interview Excerpts  Testimonial Quotes  Evidence Boards  Case Studies  Report Summaries  Fact-Check Labels  Source References  Date Stamps  Location Stamps
+
+10. STORYTELLING & ENGAGEMENT
+Opening Hooks  Curiosity Questions  Suspense Reveals  Visual Metaphors  Unexpected Comparisons  Scenario Illustrations  Real-Life Examples  Mini Case Studies  Chapter Transitions  Recap Screens  Key Takeaway Screens  Final Conclusions  Call-to-Action Screens
+
+11. SPECIAL INFOGRAPHIC FORMATS
+Pyramid Structure  Funnel System  Circular Cycle  Layered Infographics  Interactive-Style Dashboards  Exploded Views  Cross-Section Diagrams  Anatomical Illustrations  System Architecture
